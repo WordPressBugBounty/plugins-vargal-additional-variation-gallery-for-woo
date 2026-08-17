@@ -224,7 +224,7 @@ class VARGAL_DATA {
 		}
 		switch ( $type ) {
 			case 'premium_option':
-				printf('<a class="vi-ui button vargal-basic-label" href="https://1.envato.market/RGXJKa"
+				printf('<a class="vi-ui button vargal-basic-label" href="https://villatheme.com/extensions/vargal-additional-variation-gallery-for-woo"
                                        target="_blank">%s</a>', esc_html__( 'Unlock This Feature', 'vargal-additional-variation-gallery-for-woo' ));
 				break;
 			case 'radio':

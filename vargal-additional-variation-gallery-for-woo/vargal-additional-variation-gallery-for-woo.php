@@ -3,7 +3,7 @@
  * Plugin Name: VARGAL - Additional Variation Gallery for Woo
  * Plugin URI: https://villatheme.com/extensions/vargal
  * Description: Easily set unlimited images or MP4/WebM videos for each WC product variation and display them when the customer selects
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: VillaTheme
  * Author URI: https://villatheme.com
  * License:           GPL v2 or later
@@ -13,7 +13,7 @@
  * Copyright 2025 - 2026 VillaTheme.com. All rights reserved.
  * Tested up to: 7.0
  * WC requires at least: 7.0
- * WC tested up to: 10.8
+ * WC tested up to: 11.0
  * Requires PHP: 7.0
  * Requires at least: 5.0
  * Requires Plugins: woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'VARGAL_VERSION' ) ) {
-	define( 'VARGAL_VERSION', '1.1.1' );
+	define( 'VARGAL_VERSION', '1.1.2' );
 	define( 'VARGAL_NAME', 'VARGAL-Additional Variation Gallery for Woo' );
 	define( 'VARGAL_BASENAME', plugin_basename( __FILE__ ) );
 	define( 'VARGAL_DIR', plugin_dir_path( __FILE__ ) );
@@ -146,9 +146,9 @@ if ( ! class_exists( 'VARGAL_INIT' ) ) {
 				new VillaTheme_Support(
 					array(
 						'support'    => 'https://wordpress.org/support/plugin/vargal-additional-variation-gallery-for-woo/',
-						'docs'       => 'http://docs.villatheme.com/?item=vargal',
+						'docs'       => 'https://docs.villatheme.com/?item=vargal',
 						'review'     => 'https://wordpress.org/support/plugin/vargal-additional-variation-gallery-for-woo/reviews/?rate=5#rate-response',
-						'pro_url'    => 'https://1.envato.market/RGXJKa',
+						'pro_url'    => 'https://villatheme.com/extensions/vargal-additional-variation-gallery-for-woo',
 						'css'        => VARGAL_CSS,
 						'image'      => VARGAL_IMAGES,
 						'slug'       => 'vargal-additional-variation-gallery-for-woo',

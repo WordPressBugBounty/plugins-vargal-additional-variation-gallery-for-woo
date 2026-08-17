@@ -1,37 +1,42 @@
-/*1.1.1 - 2026.06.20*/
+*** VARGAL - Additional Variation Gallery for Woo Changelog ***
+
+2026.08.17 - version 1.1.2
+- Updated: Compatible WooCommerce 11.0
+
+2026.06.20 - version 1.1.1
 - Updated: VillaTheme support
 
-/*1.1.0 - 2026.04.10*/
+2026.04.10 - version 1.1.0
 - Updated: Optimize code
 
-/*1.0.8 - 2026.01.05*/
+2026.01.05 - version 1.0.8
 - Updated: VillaTheme support
 
-/*1.0.7 - 2025.11.15*/
+2025.11.15 - version 1.0.7
 - Updated: Swipe through gallery items of the VARGAL template on mobile
 - Updated: Option to show the image switch icon for the gallery on mobile
 - Updated: Compatible with Bricks theme v:2.0.2
 - Updated: Compatible with Blocksy theme
-- Added: The ”˜vargal_get_thumbnail_width’ filter for adjusting thumbnail width
+- Added: The "˜vargal_get_thumbnail_width' filter for adjusting thumbnail width
 
-/*1.0.6 - 2025.09.18*/
+2025.09.18 - version 1.0.6
 - Updated: Compatible with BULKY - Bulk Edit Products for WooCommerce
 
-/*1.0.5 - 2025.09.03*/
+2025.09.03 - version 1.0.5
 -Updated: Link to pro version
 
-/*1.0.4 - 2025.07.24*/
+2025.07.24 - version 1.0.4
 - Updated: VillaTheme support
 
-/*1.0.3 - 2025.06.10*/
+2025.06.10 - version 1.0.3
 - Fixed: Errors from customers' feedback
 - Updated: Compatible with Flatsome theme - quick view
 - Updated: Compatible with Goya theme - quick view
 
-/*1.0.2 - 2025.04.24*/
+2025.04.24 - version 1.0.2
 - Updated: VillaTheme support
 
-/*1.0.1 - 2025.04.24*/
+2025.04.24 - version 1.0.1
 - Updated: VillaTheme support
 
 /**1.0.0 - 2025/

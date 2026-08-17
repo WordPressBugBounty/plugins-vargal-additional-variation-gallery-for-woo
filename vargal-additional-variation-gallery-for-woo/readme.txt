@@ -1,12 +1,12 @@
 === VARGAL - Additional Variation Gallery for WooCommerce ===
 Contributors: villatheme, mrt3vn
-Donate link: http://www.villatheme.com/donate
+Donate link: https://www.villatheme.com/donate
 Tags: woocommerce, variation gallery for woocommerce, woocommerce variation gallery, gallery
 Requires at least: 5.0
 Requires PHP: 7.0
 Tested up to: 7.0
 WC requires at least: 7.0
-WC tested up to: 10.8
+WC tested up to: 11.0
 Stable tag: trunk
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -15,9 +15,9 @@ Easily set unlimited images or MP4/WebM videos for each WC product variation and
 
 == Description ==
 
-Additional variation gallery for WooCommerce is a feature that allows store owners to display a custom set of images for each product variation””such as different colors, sizes, or styles. Instead of showing just one image per variation, it creates a full image gallery tailored to each option a customer selects.
+Additional variation gallery for WooCommerce is a feature that allows store owners to display a custom set of images for each product variation—such as different colors, sizes, or styles. Instead of showing just one image per variation, it creates a full image gallery tailored to each option a customer selects.
 
-This kind of plugin is essential for stores where visuals play a key role – fashion, beauty, furniture, electronics, and more.
+This kind of plugin is essential for stores where visuals play a key role - fashion, beauty, furniture, electronics, and more.
 
 Introducing VARGAL – Additional Variation Gallery for WooCommerce. Your all-in-one solution for building dedicated media galleries for product variations in WooCommerce. With VARGAL, you can:
 - Upload and display multiple images and videos for each variation
@@ -28,7 +28,7 @@ Introducing VARGAL – Additional Variation Gallery for WooCommerce. Your all-in
 - Customize loading icons with different styles and colors
 - Migrate from other gallery plugins with ease
 
->[Try the Demo](http://new2new.com/?item=vargal "Demo VARGAL") |[Documents](https://docs.villatheme.com/?item=vargal "Documents") |  [Pro Version](https://1.envato.market/RGXJKa "Pro Version") | [Facebook group](https://www.facebook.com/groups/villatheme "VillaTheme")
+>[Try the Demo](https://new2new.com/?item=vargal "Demo VARGAL") |[Documents](https://docs.villatheme.com/?item=vargal "Documents") |  [Pro Version](https://villatheme.com/extensions/vargal-additional-variation-gallery-for-woo "Pro Version") | [Facebook group](https://www.facebook.com/groups/villatheme "VillaTheme")
 
 ###Preview
 [youtube https://youtu.be/jKh8X88WV4k]
@@ -50,7 +50,7 @@ Introducing VARGAL – Additional Variation Gallery for WooCommerce. Your all-in
 
 - Images and Videos: Upload both image and video files to your variation gallery. Give shoppers a full view of what each variation looks like in action.
 
-- Drag & Drop Sorting: Reorder gallery items easily by dragging and dropping them inside the upload interface””no coding or complex settings.
+- Drag & Drop Sorting: Reorder gallery items easily by dragging and dropping them inside the upload interface—no coding or complex settings.
 
 - Use Product Image & Default Gallery: Optionally include the main product image and the default WooCommerce gallery in the variation gallery for a fuller visual presentation.
 
@@ -70,13 +70,13 @@ These features help increase engagement and make your product pages feel more pr
 
 &#9658; **Thumbnails and Navigation in Additional Variation Gallery**: Fast and user-friendly gallery browsing. For products with multiple gallery items, thumbnails offer a fast way to switch views. VARGAL gives you full control over how these thumbnails look and behave
 
-- Thumbnail Hover Swap: Instantly switch the main image just by hovering over a thumbnail””no clicks needed.
+- Thumbnail Hover Swap: Instantly switch the main image just by hovering over a thumbnail—no clicks needed.
 
 - Thumbnail Slider: Display thumbnails in a scrollable slider, which is especially useful for smaller screens or when you have many images.
 
 - Gap and Spacing Control: Adjust the spacing between thumbnails and between the thumbnails and the main image for a clean layout.
 
-- Position Settings: Decide where thumbnails appear””top, bottom, left, or right””separately for desktop and mobile views.
+- Position Settings: Decide where thumbnails appear—top, bottom, left, or right—separately for desktop and mobile views.
 
 Helps users find what they’re looking for quickly and encourages deeper browsing.
 
@@ -117,16 +117,16 @@ All features from the free version.
 
 &#9658; **Create beautiful thumbnails**: The number of thumbnails will be automatically adjusted so their total size aligns with the slide gallery size
 
-&#9658; [GET PREMIUM VERSION NOW](https://1.envato.market/RGXJKa)
+&#9658; [GET PREMIUM VERSION NOW](https://villatheme.com/extensions/vargal-additional-variation-gallery-for-woo)
 
 ### Documentation
 
-- [Getting Started](http://docs.villatheme.com/?item=vargal)
+- [Getting Started](https://docs.villatheme.com/?item=vargal)
 
 ### Plugin Links
 
 - [Project Page](https://villatheme.com/extensions/vargal)
-- [Documentation](http://docs.villatheme.com/?item=vargal)
+- [Documentation](https://docs.villatheme.com/?item=vargal)
 - [Report Bugs/Issues](https://villatheme.com/knowledge-base/security-is-our-priority/)
 
 ### 3rd party libraries & service
@@ -252,8 +252,8 @@ All features from the free version.
 == Installation ==
 
 1. Unzip the download package
-1. Upload `vargal-additional-variation-gallery-for-woo` to the `/wp-content/plugins/` directory
-1. Activate the plugin through the 'Plugins' menu in WordPress
+2. Upload `vargal-additional-variation-gallery-for-woo` to the `/wp-content/plugins/` directory
+3. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Frequently Asked Questions ==
 
@@ -266,43 +266,45 @@ All features from the free version.
 6. Show gallery with top thumbnails
 
 == Changelog ==
-/**1.1.1 - 2026.06.20**/
+
+2026.08.17 - version 1.1.2
+- Updated: Compatible WooCommerce 11.0
+
+2026.06.20 - version 1.1.1
 - Updated: VillaTheme support
 
-/*1.1.0 - 2026.04.10*/
+2026.04.10 - version 1.1.0
 - Updated: Optimize code
 
-/*1.0.8 - 2026.01.05*/
+2026.01.05 - version 1.0.8
 - Updated: VillaTheme support
 
-/*1.0.7 - 2025.11.15*/
+2025.11.15 - version 1.0.7
 - Updated: Swipe through gallery items of the VARGAL template on mobile
 - Updated: Option to show the image switch icon for the gallery on mobile
 - Updated: Compatible with Bricks theme v:2.0.2
 - Updated: Compatible with Blocksy theme
-- Added: The ”˜vargal_get_thumbnail_width’ filter for adjusting thumbnail width
+- Added: The 'vargal_get_thumbnail_width' filter for adjusting thumbnail width
 
-/*1.0.6 - 2025.09.18*/
+2025.09.18 - version 1.0.6
 - Updated: Compatible with BULKY - Bulk Edit Products for WooCommerce
 
-/*1.0.5 - 2025.09.03*/
+2025.09.03 - version 1.0.5
 -Updated: Link to pro version
 
-/*1.0.4 - 2025.07.24*/
+2025.07.24 - version 1.0.4
 - Updated: VillaTheme support
 
-/*1.0.3 - 2025.06.10*/
+2025.06.10 - version 1.0.3
 - Fixed: Errors from customers' feedback
 - Updated: Compatible with Flatsome theme - quick view
 - Updated: Compatible with Goya theme - quick view
 
-/*1.0.2 - 2025.04.24*/
+2025.04.24 - version 1.0.2
 - Updated: VillaTheme support
 
-/*1.0.1 - 2025.04.24*/
+2025.04.24 - version 1.0.1
 - Updated: VillaTheme support
 
 /**1.0.0 - 2025/
 ~ The first released
-
-== Upgrade Notice ==
