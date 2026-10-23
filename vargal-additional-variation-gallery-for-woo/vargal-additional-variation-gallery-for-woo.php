@@ -11,10 +11,10 @@
  * Text Domain: vargal-additional-variation-gallery-for-woo
  * Domain Path: /languages
  * Copyright 2025 - 2026 VillaTheme.com. All rights reserved.
- * Tested up to: 7.0
+ * Tested up to: 7.1
  * WC requires at least: 7.0
  * WC tested up to: 11.0
- * Requires PHP: 7.0
+ * Requires PHP: 7.4
  * Requires at least: 5.0
  * Requires Plugins: woocommerce
  **/
@@ -61,7 +61,7 @@ if ( ! class_exists( 'VARGAL_INIT' ) ) {
 			}
 			$environment = new \VillaTheme_Require_Environment( [
 					'plugin_name'     => VARGAL_NAME,
-					'php_version'     => '7.0',
+					'php_version'     => '7.4',
 					'wp_version'      => '5.0',
 					'require_plugins' => [
 						[

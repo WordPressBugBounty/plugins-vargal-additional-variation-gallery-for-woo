@@ -3,8 +3,8 @@ Contributors: villatheme, mrt3vn
 Donate link: https://www.villatheme.com/donate
 Tags: woocommerce, variation gallery for woocommerce, woocommerce variation gallery, gallery
 Requires at least: 5.0
-Requires PHP: 7.0
-Tested up to: 7.0
+Requires PHP: 7.4
+Tested up to: 7.1
 WC requires at least: 7.0
 WC tested up to: 11.0
 Stable tag: trunk
