@@ -22,13 +22,15 @@ class VARGAL_Admin_Product {
         if (!$product){
             return;
         }
-	    $gallery = isset( $_POST['vargal_params'][ $i ] ) ? wc_clean( wp_unslash( $_POST['vargal_params'][ $i ] ) ) : '';// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        if (is_array($gallery) && !empty($gallery)){
-            $product->update_meta_data('vargal_params', $gallery);
-        }else{
-            $product->delete_meta_data('vargal_params');
+	    $gallery = isset( $_POST['vargal_params'][ $i ] ) ? VARGAL_DATA::sanitize_gallery_ids( wc_clean( wp_unslash( $_POST['vargal_params'][ $i ] ) ) ) : array();// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$gallery = apply_filters( 'vargal_variation_gallery_save_ids', $gallery, $variation_id, $i, $product );
+        if ( ! empty( $gallery ) ) {
+            $product->update_meta_data( 'vargal_params', $gallery );
+        } else {
+            $product->delete_meta_data( 'vargal_params' );
         }
         $product->save();
+		do_action( 'vargal_variation_gallery_saved', $variation_id, $gallery, $i, $product );
     }
 	public static function variation_gallery_settings($loop, $variation_data, $variation){
 		if (!isset($variation->ID)){
@@ -111,11 +113,12 @@ class VARGAL_Admin_Product {
         <?php
     }
 	public function admin_enqueue_scripts() {
-		$screen = get_current_screen()->id;
-		if ($screen !=='product'){
+		$screen = get_current_screen();
+		if ( ! $screen || $screen->id !== 'product' ) {
 			return;
 		}
-        self::enqueue_scripts();
+		self::enqueue_scripts();
+		do_action( 'vargal_product_admin_scripts_enqueued', $screen );
 	}
     public static function enqueue_scripts(){
 	    $prefix = self::$settings::$prefix;

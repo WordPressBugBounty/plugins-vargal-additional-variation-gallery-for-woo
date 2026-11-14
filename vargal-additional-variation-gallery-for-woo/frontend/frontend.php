@@ -82,69 +82,81 @@ class VARGAL_Frontend_Frontend {
 		$alt_text = array( wp_strip_all_tags( get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ), $props['caption'], $props['title']);
 		$alt_text     = array_filter( $alt_text );
 		$props['alt'] = $alt_text ? reset( $alt_text ) : '';
-		if (wp_attachment_is_image($attachment_id)){
-			// Large version.
-			$full_size           = apply_filters( 'woocommerce_gallery_full_size', apply_filters( 'woocommerce_product_thumbnails_large_size', 'full' ) );
-			$src                 = wp_get_attachment_image_src( $attachment_id, $full_size );
-			$props['full_src']   = $src[0];
-			$props['full_src_w'] = $src[1];
-			$props['full_src_h'] = $src[2];
-
-			// Gallery thumbnail.
-			$gallery_thumbnail                = wc_get_image_size( 'gallery_thumbnail' );
-			$gallery_thumbnail_size           = apply_filters( 'woocommerce_gallery_thumbnail_size', array( $gallery_thumbnail['width'], $gallery_thumbnail['height'] ) );
-			$src                              = wp_get_attachment_image_src( $attachment_id, $gallery_thumbnail_size );
-			$props['gallery_thumbnail_src']   = $src[0];
-			$props['gallery_thumbnail_src_w'] = $src[1];
-			$props['gallery_thumbnail_src_h'] = $src[2];
-			$props['gallery_thumbnail_srcset'] = function_exists( 'wp_get_attachment_image_srcset' ) ? wp_get_attachment_image_srcset( $attachment_id, $gallery_thumbnail_size ) : false;
-			$props['gallery_thumbnail_sizes']  = function_exists( 'wp_get_attachment_image_sizes' ) ? wp_get_attachment_image_sizes( $attachment_id, $gallery_thumbnail_size ) : false;
-
-			// Thumbnail version.
-			$thumbnail_size       = apply_filters( 'woocommerce_thumbnail_size', 'woocommerce_thumbnail' );
-			$src                  = wp_get_attachment_image_src( $attachment_id, $thumbnail_size );
-			$props['thumb_src']   = $src[0];
-			$props['thumb_src_w'] = $src[1];
-			$props['thumb_src_h'] = $src[2];
-			$image_size      = apply_filters( 'woocommerce_gallery_image_size', 'woocommerce_single' );
-			$src             = wp_get_attachment_image_src( $attachment_id, $image_size );
-			$props['src']    = $src[0];
-			$props['src_w']  = $src[1];
-			$props['src_h']  = $src[2];
-			$props['srcset'] = function_exists( 'wp_get_attachment_image_srcset' ) ? wp_get_attachment_image_srcset( $attachment_id, $image_size ) : false;
-			$props['sizes']  = function_exists( 'wp_get_attachment_image_sizes' ) ? wp_get_attachment_image_sizes( $attachment_id, $image_size ) : false;
-			$props['mime_type']  = get_post_mime_type($attachment_id);
-		}else{
-			$metadata = wp_get_attachment_metadata($attachment_id);
-			if (($metadata['fileformat'] ??'') === 'mp4' && ($metadata['mime_type']??'') !== 'video/mp4'){
-				$metadata['mime_type'] = 'video/mp4';
+		if ( wp_attachment_is_image( $attachment_id ) ) {
+			$full_size = apply_filters( 'woocommerce_gallery_full_size', apply_filters( 'woocommerce_product_thumbnails_large_size', 'full' ) );
+			$src       = wp_get_attachment_image_src( $attachment_id, $full_size );
+			if ( is_array( $src ) ) {
+				$props['full_src']   = $src[0];
+				$props['full_src_w'] = $src[1];
+				$props['full_src_h'] = $src[2];
 			}
-			$props['metadata'] = $metadata;
-			$props['is_video']    = 1;
-			$props['full_src']  = $props['thumb_src'] = $props['src']    = $props['url'];
-			$props['full_src_w'] = $props['thumb_src_w'] = $props['src_w']  = $metadata['width']??'';
-			$props['full_src_h'] = $props['thumb_src_h'] = $props['src_h']  = $metadata['height']??'';
-			$props['sizes']  = $props['src_w'] ?  sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', $props['src_w'] ): false;
-			$props['thumb_srcset'] = false;
-			$props['thumb_sizes']  = $props['sizes'] ;
 
-			// Gallery thumbnail.
-			$gallery_thumbnail                = wc_get_image_size( 'gallery_thumbnail' );
-			$gallery_thumbnail_size           = apply_filters( 'woocommerce_gallery_thumbnail_size', array( $gallery_thumbnail['width'], $gallery_thumbnail['height'] ) );
-			$thumb_id = get_post_thumbnail_id( $attachment_id );
-			if ( ! empty( $thumb_id ) ) {
-				$props['poster'] = wp_get_attachment_url( $thumb_id );
-				$src                              = wp_get_attachment_image_src( $thumb_id, $gallery_thumbnail_size );
+			$gallery_thumbnail      = wc_get_image_size( 'gallery_thumbnail' );
+			$gallery_thumbnail_size = apply_filters( 'woocommerce_gallery_thumbnail_size', array( $gallery_thumbnail['width'], $gallery_thumbnail['height'] ) );
+			$src                    = wp_get_attachment_image_src( $attachment_id, $gallery_thumbnail_size );
+			if ( is_array( $src ) ) {
 				$props['gallery_thumbnail_src']   = $src[0];
 				$props['gallery_thumbnail_src_w'] = $src[1];
 				$props['gallery_thumbnail_src_h'] = $src[2];
-			}else {
+			}
+			$props['gallery_thumbnail_srcset'] = function_exists( 'wp_get_attachment_image_srcset' ) ? wp_get_attachment_image_srcset( $attachment_id, $gallery_thumbnail_size ) : false;
+			$props['gallery_thumbnail_sizes']  = function_exists( 'wp_get_attachment_image_sizes' ) ? wp_get_attachment_image_sizes( $attachment_id, $gallery_thumbnail_size ) : false;
+
+			$thumbnail_size = apply_filters( 'woocommerce_thumbnail_size', 'woocommerce_thumbnail' );
+			$src            = wp_get_attachment_image_src( $attachment_id, $thumbnail_size );
+			if ( is_array( $src ) ) {
+				$props['thumb_src']   = $src[0];
+				$props['thumb_src_w'] = $src[1];
+				$props['thumb_src_h'] = $src[2];
+			}
+			$image_size = apply_filters( 'woocommerce_gallery_image_size', 'woocommerce_single' );
+			$src        = wp_get_attachment_image_src( $attachment_id, $image_size );
+			if ( is_array( $src ) ) {
+				$props['src']   = $src[0];
+				$props['src_w'] = $src[1];
+				$props['src_h'] = $src[2];
+			}
+			$props['srcset']    = function_exists( 'wp_get_attachment_image_srcset' ) ? wp_get_attachment_image_srcset( $attachment_id, $image_size ) : false;
+			$props['sizes']     = function_exists( 'wp_get_attachment_image_sizes' ) ? wp_get_attachment_image_sizes( $attachment_id, $image_size ) : false;
+			$props['mime_type'] = get_post_mime_type( $attachment_id );
+		} else {
+			$metadata = wp_get_attachment_metadata( $attachment_id );
+			if ( ! is_array( $metadata ) ) {
+				$metadata = array();
+			}
+			if ( ( $metadata['fileformat'] ?? '' ) === 'mp4' && ( $metadata['mime_type'] ?? '' ) !== 'video/mp4' ) {
+				$metadata['mime_type'] = 'video/mp4';
+			}
+			$props['metadata']     = $metadata;
+			$props['is_video']     = 1;
+			$props['full_src']     = $props['thumb_src'] = $props['src'] = $props['url'];
+			$props['full_src_w']   = $props['thumb_src_w'] = $props['src_w'] = $metadata['width'] ?? '';
+			$props['full_src_h']   = $props['thumb_src_h'] = $props['src_h'] = $metadata['height'] ?? '';
+			$props['sizes']        = $props['src_w'] ? sprintf( '(max-width: %1$dpx) 100vw, %1$dpx', $props['src_w'] ) : false;
+			$props['thumb_srcset'] = false;
+			$props['thumb_sizes']  = $props['sizes'];
+
+			$gallery_thumbnail      = wc_get_image_size( 'gallery_thumbnail' );
+			$gallery_thumbnail_size = apply_filters( 'woocommerce_gallery_thumbnail_size', array( $gallery_thumbnail['width'], $gallery_thumbnail['height'] ) );
+			$thumb_id               = get_post_thumbnail_id( $attachment_id );
+			if ( ! empty( $thumb_id ) ) {
+				$props['poster'] = wp_get_attachment_url( $thumb_id );
+				$src             = wp_get_attachment_image_src( $thumb_id, $gallery_thumbnail_size );
+				if ( is_array( $src ) ) {
+					$props['gallery_thumbnail_src']   = $src[0];
+					$props['gallery_thumbnail_src_w'] = $src[1];
+					$props['gallery_thumbnail_src_h'] = $src[2];
+				}
+			} else {
 				$props['gallery_thumbnail_src']   = $props['url'];
 				$props['gallery_thumbnail_src_w'] = $gallery_thumbnail_size[0];
 				$props['gallery_thumbnail_src_h'] = $gallery_thumbnail_size[1];
 			}
 		}
-		return apply_filters('vargal_get_attachment_props',$props,$attachment_id);
+		$props = apply_filters( 'vargal_get_attachment_props', $props, $attachment_id );
+		do_action( 'vargal_got_attachment_props', $props, $attachment_id );
+
+		return $props;
 	}
 	public function register_scripts(){
 		self::$settings::enqueue_style(['vargal-frontend','vargal-loading'],['frontend','loading'],[],['photoswipe-default-skin'],'register');

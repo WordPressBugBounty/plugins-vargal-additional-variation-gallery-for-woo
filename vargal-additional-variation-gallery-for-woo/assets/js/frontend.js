@@ -615,12 +615,10 @@
         }
     });
     $(document).on('vargal-product-gallery-thumbnail-render',function (e, gallery, gallery_image){
-        console.log('render')
         let $gallery = $(gallery);
         if (!$gallery.length || !gallery_image.length){
             return;
         }
-        console.log('a1')
         let $tmp_thumbnails = '';
         for (let i=0; i < gallery_image.length; i++) {
             let $galleryElement = gallery_image.eq(i),

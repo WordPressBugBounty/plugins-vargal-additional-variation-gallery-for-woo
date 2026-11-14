@@ -255,19 +255,23 @@ class VARGAL_Admin_Migrate {
 					continue;
 				}
 				$old_gallery = apply_filters( 'vargal_migrate_get_old_gallery_data', $product->get_meta( $meta_key ), $meta_key, $product );
-                if (!empty($old_gallery)){
-                    if (!is_array($old_gallery)){
-	                    $old_gallery = explode( ',', $old_gallery ) ;
-                    }
-                    if (is_array($old_gallery)){
-	                    ob_start();
-	                    printf( wp_kses_post('Variation: (# '.$woo_id.' ) '.$product->get_name()) );
-	                    $this->wc_log(ob_get_clean() ,'migrate-gallery');
-	                    $old_gallery = array_values( array_filter(  $old_gallery )  );
-	                    $product->update_meta_data('vargal_params', $old_gallery);
-	                    $product->save();
-                    }
-                }
+				if ( ! empty( $old_gallery ) ) {
+					if ( ! is_array( $old_gallery ) ) {
+						$old_gallery = explode( ',', $old_gallery );
+					}
+					if ( is_array( $old_gallery ) ) {
+						ob_start();
+						printf( wp_kses_post( 'Variation: (# ' . $woo_id . ' ) ' . $product->get_name() ) );
+						$this->wc_log( ob_get_clean(), 'migrate-gallery' );
+						$old_gallery = VARGAL_DATA::sanitize_gallery_ids( $old_gallery );
+						$old_gallery = apply_filters( 'vargal_migrate_sanitized_gallery_ids', $old_gallery, $meta_key, $product );
+						if ( ! empty( $old_gallery ) ) {
+							$product->update_meta_data( 'vargal_params', $old_gallery );
+							$product->save();
+							do_action( 'vargal_migrate_gallery_saved', $woo_id, $old_gallery, $meta_key, $product );
+						}
+					}
+				}
 		    }
 	    }
 	    $response['max_page'] = $max_page;
@@ -297,10 +301,13 @@ class VARGAL_Admin_Migrate {
 		    )
 	    );
     }
-    public function product_data_store_cpt_get_products_query($wp_query_args, $query_vars ){
-        if (isset($wp_query_args['vargal_meta_query'])){
-            $wp_query_args['meta_query'] = $wp_query_args['vargal_meta_query'];// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-        }
-	    return $wp_query_args;
-    }
+	public function product_data_store_cpt_get_products_query( $wp_query_args, $query_vars ) {
+		if ( ! empty( $query_vars['vargal_meta_query'] ) && is_array( $query_vars['vargal_meta_query'] ) ) {
+			$wp_query_args['meta_query'] = $query_vars['vargal_meta_query'];// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		}
+		$wp_query_args = apply_filters( 'vargal_product_data_store_cpt_get_products_query', $wp_query_args, $query_vars );
+		do_action( 'vargal_product_data_store_cpt_get_products_query_applied', $wp_query_args, $query_vars );
+
+		return $wp_query_args;
+	}
 }

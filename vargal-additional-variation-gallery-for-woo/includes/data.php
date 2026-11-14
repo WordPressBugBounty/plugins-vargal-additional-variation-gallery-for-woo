@@ -66,6 +66,38 @@ class VARGAL_DATA {
 			return false;
 		}
 	}
+
+	/**
+	 * Sanitize a list of attachment IDs (string CSV or array).
+	 *
+	 * @param mixed $gallery Gallery input.
+	 *
+	 * @return int[]
+	 */
+	public static function sanitize_gallery_ids( $gallery ) {
+		if ( is_string( $gallery ) && $gallery !== '' ) {
+			$gallery = explode( ',', $gallery );
+		}
+		if ( ! is_array( $gallery ) ) {
+			return array();
+		}
+		$ids = array();
+		foreach ( $gallery as $id ) {
+			if ( is_array( $id ) ) {
+				continue;
+			}
+			$id = absint( $id );
+			if ( $id ) {
+				$ids[] = $id;
+			}
+		}
+		$ids = array_values( array_unique( $ids ) );
+		$ids = apply_filters( 'vargal_sanitize_gallery_ids', $ids, $gallery );
+		do_action( 'vargal_sanitized_gallery_ids', $ids, $gallery );
+
+		return $ids;
+	}
+
 	public function get_img_transiton_options(){
 		return [
 			'slide'=>__('Slide', 'vargal-additional-variation-gallery-for-woo'),

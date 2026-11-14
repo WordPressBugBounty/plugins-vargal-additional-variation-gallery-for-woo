@@ -6,7 +6,7 @@ Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.1
 WC requires at least: 7.0
-WC tested up to: 11.0
+WC tested up to: 11.2
 Stable tag: trunk
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -266,6 +266,13 @@ All features from the free version.
 6. Show gallery with top thumbnails
 
 == Changelog ==
+
+2026.11.14 - version 1.1.3
+- Fixed: Migrate Gallery meta query not filtering variations by selected source
+- Fixed: Variation gallery IDs not sanitized on product, migrate, and Bulky saves
+- Fixed: Bulky image storage filters stacking per variation row
+- Fixed: PHP 8.5 TypeError risks on product admin screen and attachment image src
+- Updated: Compatible with WooCommerce 11.2
 
 2026.08.17 - version 1.1.2
 - Updated: Compatible WooCommerce 11.0
