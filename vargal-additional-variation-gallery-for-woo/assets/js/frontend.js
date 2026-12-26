@@ -87,6 +87,68 @@
         });
         return imgs;
     }
+    vargal_params.parseProductGalleryId = function (gallery) {
+        let $gallery = $(gallery), product_id = '';
+        let $gallery_class = ($gallery.attr('class') || '').split(' ');
+        if ($gallery_class.length) {
+            for (let $galleryClass_v of $gallery_class) {
+                if ($galleryClass_v.includes('vargal-product-gallery-product-')) {
+                    product_id = $galleryClass_v.replace('vargal-product-gallery-product-', '').replace(/\D/g, '');
+                    break;
+                }
+            }
+        }
+        return product_id;
+    };
+    vargal_params.isTrustedProductGallery = function ($gallery, productId) {
+        productId = String(productId || '').replace(/\D/g, '');
+        if (!productId || !$gallery || !$gallery.length) {
+            return false;
+        }
+        let $root = $gallery.closest('#product-' + productId);
+        if (!$root.length || !$root.find('form.cart, form.variations_form').length) {
+            return false;
+        }
+        let trusted = $(document).triggerHandler('vargal_is_trusted_product_gallery', [true, $gallery, productId, $root]);
+        return trusted !== false;
+    };
+    vargal_params.safeMediaUrl = function (url) {
+        if (url === null || url === undefined) {
+            return '';
+        }
+        url = String(url).trim();
+        if (!url || /["'<>]/.test(url)) {
+            return '';
+        }
+        try {
+            let parsed = new URL(url, window.location.href);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+                return '';
+            }
+            return parsed.href;
+        } catch (err) {
+            return '';
+        }
+    };
+    vargal_params.safeSrcset = function (srcset) {
+        if (!srcset) {
+            return '';
+        }
+        let parts = String(srcset).split(',');
+        let safe = [];
+        for (let i = 0; i < parts.length; i++) {
+            let part = parts[i].trim();
+            if (!part) {
+                continue;
+            }
+            let tokens = part.split(/\s+/);
+            let safeUrl = vargal_params.safeMediaUrl(tokens[0]);
+            if (safeUrl) {
+                safe.push(tokens.length > 1 ? safeUrl + ' ' + tokens.slice(1).join(' ') : safeUrl);
+            }
+        }
+        return safe.join(', ');
+    };
     function handlePswpTrapFocus( e ) {
         let allFocusablesEls      = e.currentTarget.querySelectorAll( 'button:not([disabled])' );
         let filteredFocusablesEls = Array.from( allFocusablesEls ).filter( function( btn ) {
@@ -132,16 +194,11 @@
         if (typeof is_mobile === "undefined"){
             $(document).trigger('vargal_defined_params');
         }
-        let product_id, $gallery = $(gallery), $gallery_class = $gallery.attr('class').split(' ');
-        if ($gallery_class.length) {
-            for (let $galleryClass_v of $gallery_class) {
-                if ($galleryClass_v.includes('vargal-product-gallery-product-')) {
-                    product_id = $galleryClass_v.replace('vargal-product-gallery-product-', '');
-                    break;
-                }
-            }
-        }
+        let $gallery = $(gallery), product_id = vargal_params.parseProductGalleryId($gallery);
         if (!product_id) {
+            return;
+        }
+        if (!vargal_params.isTrustedProductGallery($gallery, product_id)) {
             return;
         }
         $gallery.data('vargal_product_id',product_id);
@@ -619,35 +676,50 @@
         if (!$gallery.length || !gallery_image.length){
             return;
         }
+        let product_id = $gallery.data('vargal_product_id') || vargal_params.parseProductGalleryId($gallery);
+        if (!vargal_params.isTrustedProductGallery($gallery, product_id)) {
+            return;
+        }
         let $tmp_thumbnails = '';
         for (let i=0; i < gallery_image.length; i++) {
             let $galleryElement = gallery_image.eq(i),
                 $thumbnail = $('<li><a href="#"></a></li>'),
-                $html_t = $('<div class="vargal-html"></div>');
+                $html_t = $('<div class="vargal-html"></div>'),
+                thumbUrl = vargal_params.safeMediaUrl($galleryElement.data('thumb')),
+                thumbSrcset = vargal_params.safeSrcset($galleryElement.data('thumb-srcset'));
             if ($galleryElement.find('video').length){
                 if ($galleryElement.find('video').attr('poster')){
-                    let $thumbnail_img = $('<img/>', {
-                        onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
-                        src: $galleryElement.data('thumb'),
-                        sizes: $galleryElement.data('thumb-sizes'),
-                        alt: $galleryElement.data('thumb-alt'),
-                    });
-                    $thumbnail.find('a').append($thumbnail_img);
-                }else {
-                    $thumbnail.find('a').append('<video preload="metadata" src="' + $galleryElement.data('thumb') + '"></video>');
+                    if (thumbUrl) {
+                        let $thumbnail_img = $('<img/>', {
+                            onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
+                            src: thumbUrl,
+                            sizes: $galleryElement.data('thumb-sizes'),
+                            alt: $galleryElement.data('thumb-alt'),
+                        });
+                        if (thumbSrcset) {
+                            $thumbnail_img.attr({srcset: thumbSrcset});
+                        }
+                        $thumbnail.find('a').append($thumbnail_img);
+                    }
+                }else if (thumbUrl) {
+                    $thumbnail.find('a').append(
+                        $('<video/>', {preload: 'metadata'}).attr('src', thumbUrl)
+                    );
                 }
                 $thumbnail.find('a').addClass('vargal-thumb-video');
             }else {
-                let $thumbnail_img = $('<img/>', {
-                    onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
-                    src: $galleryElement.data('thumb'),
-                    sizes: $galleryElement.data('thumb-sizes'),
-                    alt: $galleryElement.data('thumb-alt'),
-                });
-                if ($galleryElement.data('thumb-srcset')){
-                    $thumbnail_img.attr({ srcset: $galleryElement.data('thumb-srcset')});
+                if (thumbUrl) {
+                    let $thumbnail_img = $('<img/>', {
+                        onload: 'this.width = this.naturalWidth; this.height = this.naturalHeight',
+                        src: thumbUrl,
+                        sizes: $galleryElement.data('thumb-sizes'),
+                        alt: $galleryElement.data('thumb-alt'),
+                    });
+                    if (thumbSrcset){
+                        $thumbnail_img.attr({ srcset: thumbSrcset});
+                    }
+                    $thumbnail.find('a').append($thumbnail_img);
                 }
-                $thumbnail.find('a').append($thumbnail_img);
             }
             let $custom_html = $(document).triggerHandler('vargal_frontend_get_thumb_html',[$thumbnail, $galleryElement,$gallery]);
             $html_t.html($custom_html||$thumbnail);

@@ -4,9 +4,9 @@ Donate link: https://www.villatheme.com/donate
 Tags: woocommerce, variation gallery for woocommerce, woocommerce variation gallery, gallery
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
+Tested up to: 7.2
 WC requires at least: 7.0
-WC tested up to: 11.2
+WC tested up to: 11.4.1
 Stable tag: trunk
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -266,6 +266,11 @@ All features from the free version.
 6. Show gallery with top thumbnails
 
 == Changelog ==
+
+2026.12.26 - version 1.1.4
+- Fixed: Contributor stored XSS via look-alike product gallery markup and unsafe video thumbnail rendering in the storefront script.
+- Fixed: Gallery initialization limited to trusted WooCommerce single-product containers.
+- Updated: Compatible with WC 11.4.1 and WP 7.2
 
 2026.11.14 - version 1.1.3
 - Fixed: Migrate Gallery meta query not filtering variations by selected source
